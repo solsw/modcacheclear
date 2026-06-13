@@ -1,11 +1,10 @@
 module github.com/solsw/modcacheclear
 
-go 1.22
+go 1.26
 
-require github.com/solsw/modhelper v0.4.4
+require github.com/solsw/modhelper v0.6.0
 
 require (
-	github.com/solsw/mathrandhelper v0.4.0 // indirect
-	github.com/solsw/oshelper v0.11.3 // indirect
-	github.com/solsw/semver v1.1.5 // indirect
+	github.com/solsw/oshelper v0.12.1 // indirect
+	github.com/solsw/semver v1.2.1 // indirect
 )
