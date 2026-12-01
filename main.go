@@ -34,11 +34,18 @@ func fatal(msg string) {
 }
 
 func validateFlags() {
+	if flag.NArg() != 0 {
+		fatal(fmt.Sprintf("unexpected positional argument %q (use -regex to select modules)", flag.Arg(0)))
+	}
 	if toKeep < 0 {
 		fatal("flag -keep must not be negative")
 	}
-	if removeAll && toKeep > 0 {
-		fatal("flags -removeall and -keep are mutually exclusive")
+	if removeAll {
+		flag.Visit(func(f *flag.Flag) {
+			if f.Name == "keep" {
+				fatal("flags -removeall and -keep are mutually exclusive")
+			}
+		})
 	}
 	if noOutput && dryRun {
 		fatal("flags -nooutput and -dryrun are mutually exclusive")
@@ -47,8 +54,8 @@ func validateFlags() {
 		fatal("flags -nooutput and -printskipped are mutually exclusive")
 	}
 	if removeAll && pattern == "" && !dryRun {
-		fatal("-removeall without -regex would remove the entire module cache;" +
-			" specify -regex, add -dryrun to preview, or use 'go clean -modcache'")
+		fatal("-removeall without -regex would remove all extracted module versions. " +
+			"Specify -regex, add -dryrun to preview, or use 'go clean -modcache' to clear the entire cache")
 	}
 }
 

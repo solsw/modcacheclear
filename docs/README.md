@@ -1,36 +1,47 @@
 # modcacheclear
+
 [![GitHub](https://img.shields.io/badge/github--green?logo=github)](https://github.com/solsw/modcacheclear)
 
-**modcacheclear** tool clears Go [module cache](https://go.dev/ref/mod#module-cache).
+`modcacheclear` lists and removes extracted module versions in the [Go module cache](https://go.dev/ref/mod#module-cache). Run `modcacheclear` with no arguments to see the cache directory and the versions found there.
 
-**modcacheclear** operates on modules from the [module cache](https://go.dev/ref/mod#module-cache) which have [go.mod](https://go.dev/ref/mod#go-mod-file) file and valid [SemVer](https://semver.org/#semantic-versioning-specification-semver) in the corresponding directory name.
+## Preview and apply a cleanup
 
-**modcacheclear** without any flags prints [versions](https://go.dev/ref/mod#versions) of all modules (identified with [module paths](https://go.dev/ref/mod#module-path)) from the [module cache](https://go.dev/ref/mod#module-cache).
+To keep the two highest semantic versions of `github.com/solsw/modhelper`, preview which older versions would be deleted.
 
-**modcacheclear** tool supports the following flags:
+```sh
+modcacheclear -regex "^github[.]com/solsw/modhelper$" -keep 2 -dryrun
+```
 
-***-regex*** regular expression pattern to match [module path](https://go.dev/ref/mod#module-path)
+Entries selected for removal are marked `would be deleted`. To apply the same selection, omit `-dryrun`.
 
-`modcacheclear -regex ^github.com/solsw` prints [versions](https://go.dev/ref/mod#versions) of all modules starting with 'github.com/solsw' from the [module cache](https://go.dev/ref/mod#module-cache).
+```sh
+modcacheclear -regex "^github[.]com/solsw/modhelper$" -keep 2
+```
 
-***-keep*** number of module [versions](https://go.dev/ref/mod#versions) to keep
+The pattern uses `^` and `$` to match the whole module path. The `[.]` matches a literal dot. This keeps similarly named modules such as `github.com/solsw/modhelper-extra` outside the selection.
 
-`modcacheclear -regex github.com/solsw/modhelper -keep 2` removes all but two [versions](https://go.dev/ref/mod#versions) with [maximum](https://semver.org/#spec-item-11) [SemVer](https://semver.org/#semantic-versioning-specification-semver) of 'github.com/solsw/modhelper' module from the [module cache](https://go.dev/ref/mod#module-cache).
+| Task | Command |
+| --- | --- |
+| List modules under `github.com/solsw/` | `modcacheclear -regex "^github[.]com/solsw/"` |
+| Preview keeping the highest version of each module across the cache | `modcacheclear -keep 1 -dryrun` |
+| Preview removing every extracted version of one module | `modcacheclear -regex "^github[.]com/solsw/modhelper$" -removeall -dryrun` |
+| Remove every extracted version of that module | `modcacheclear -regex "^github[.]com/solsw/modhelper$" -removeall` |
 
-`modcacheclear -keep 1` removes all but one [version](https://go.dev/ref/mod#versions) with [maximum](https://semver.org/#spec-item-11) [SemVer](https://semver.org/#semantic-versioning-specification-semver) of all modules from the [module cache](https://go.dev/ref/mod#module-cache).
+## Flags
 
-***-removeall*** remove all module [versions](https://go.dev/ref/mod#versions)
+The CLI accepts flags only. Pass a module path pattern with `-regex`. A positional argument causes an error before cleanup begins.
 
-`modcacheclear -regex github.com/solsw/modhelper -removeall` removes all [versions](https://go.dev/ref/mod#versions) of 'github.com/solsw/modhelper' module from the [module cache](https://go.dev/ref/mod#module-cache); if then the parent directory becomes empty, it is also deleted.
+| Flag | Behavior |
+| --- | --- |
+| `-regex pattern` | Select module paths matching the regular expression. An omitted or empty pattern selects all paths. |
+| `-keep N` | Keep the `N` highest [semantic versions](https://semver.org/#spec-item-11) per selected module. Zero keeps every version and is the default. Negative values are rejected. |
+| `-removeall` | Remove every extracted version of each selected module. Requires a nonempty `-regex` unless `-dryrun` is set. Conflicts with any explicit `-keep`, including `-keep 0`. |
+| `-dryrun` | Preview the versions selected for deletion. |
+| `-printskipped` | Also print module paths excluded by `-regex`. |
+| `-nooutput` | Print only errors. Conflicts with `-dryrun` and `-printskipped`. |
 
-Since ***-removeall*** without ***-regex*** would remove the entire [module cache](https://go.dev/ref/mod#module-cache), it is rejected (unless ***-dryrun*** is also specified) - use `go clean -modcache` instead. ***-removeall*** and ***-keep*** are mutually exclusive.
+## What gets removed
 
-***-dryrun*** only print what would be deleted, without deleting anything
+The tool reads the module path and version from each extracted directory's path. A directory with a valid semantic version is eligible even when the module predates `go.mod`. After deleting a version, the tool removes parent directories left empty below the cache root.
 
-`modcacheclear -regex github.com/solsw/modhelper -removeall -dryrun` prints all [versions](https://go.dev/ref/mod#versions) of 'github.com/solsw/modhelper' module that would be deleted by ***-removeall***, without deleting them.
-
-***-printskipped*** print skipped [module paths](https://go.dev/ref/mod#module-path)
-
-***-nooutput*** produce no output except errors
-
-Since ***-nooutput*** suppresses the output that ***-dryrun*** and ***-printskipped*** exist to produce, ***-nooutput*** is mutually exclusive with each of them.
+Downloaded archives and metadata stay in `cache/download`. To clear the entire module cache, including those downloads, use `go clean -modcache`.

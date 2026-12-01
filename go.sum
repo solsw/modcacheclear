@@ -1,6 +1,8 @@
-github.com/solsw/modhelper v0.6.0 h1:1h1pX0wD+h2U8A9wG4SKchEucdYiEQHFChtZo/YUSQo=
-github.com/solsw/modhelper v0.6.0/go.mod h1:IiQLRc/QN1g3qIekF7vkNXkiYa+VSh7xu1D3FL8wNeI=
-github.com/solsw/oshelper v0.12.1 h1:l5z5vIJ4x4+gbYBSH6swzQgNIivjDJNSo4LWeBeo90c=
-github.com/solsw/oshelper v0.12.1/go.mod h1:g2/0sg1+SFPZPoPEsa5sAxcXcUhp9l9LjxlMVypCouA=
-github.com/solsw/semver v1.2.1 h1:wguf3C/CjvTci8NvhWrtCvHNT7MI1VaaRk0+c8VoWBs=
-github.com/solsw/semver v1.2.1/go.mod h1:9vplafadMJAcA/2jHRDkGQ7tPVhqFRqPiqSjUIxiMtE=
+github.com/solsw/modhelper v0.7.0 h1:Z36n100N3N6ClZa/jpZYFXQDn/6ylublGVo7UKAntAQ=
+github.com/solsw/modhelper v0.7.0/go.mod h1:FhbGuqvajVxfm4MCsVHoBXZ2uFu3jPkcnvqlwvZf4Mk=
+github.com/solsw/oshelper v0.13.0 h1:1E7J1Q8nnFN61nwYfaJsfMp8rPPH7jrngb83qWKTDrE=
+github.com/solsw/oshelper v0.13.0/go.mod h1:g2/0sg1+SFPZPoPEsa5sAxcXcUhp9l9LjxlMVypCouA=
+github.com/solsw/semver v1.3.0 h1:lHv4pVFqu2SmAcfV2RCXtvdVkC4AyJ7tMjKMSg3mPUQ=
+github.com/solsw/semver v1.3.0/go.mod h1:9vplafadMJAcA/2jHRDkGQ7tPVhqFRqPiqSjUIxiMtE=
+golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
+golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
